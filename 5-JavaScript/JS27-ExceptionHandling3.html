@@ -1,0 +1,30 @@
+<html>
+    <head>
+        <title>JThrow Example</title>
+    </head>
+      <body>
+        <script>
+           function checkAge(age){
+            if(age<19)
+           {
+            throw "Age must be 18 or older";
+           }
+           return "Access granted";
+        }
+           try{
+             let result =checkAge(32);
+             document.write(result);
+           }
+           catch(error)
+           {
+            document.write("Program is error :"+error)
+           }
+           finally{
+            document.write("<br>End of the Program<br>")
+           }
+    </script>
+   
+    
+        <br>Welcome HTML body..</br>
+    </body>
+</html>

@@ -1,0 +1,45 @@
+<html>
+    <head>
+        <title>Car Booking -Promise API</title>
+        <script>
+            //function that returns a promise
+            function bookCar()
+            {
+                return new Promise(function(resolve,reject){
+                    console.log("Sending car booking request...")
+                    //simulate delay (like server response)
+                    setTimeout(function(){
+                        //change this value to test success or failure
+                        let carAvailable=false;
+                         if(carAvailable){
+                            resolve("Car booked successfully!");
+                         }
+                         else{
+                            reject("NO cars avialable.Please try again later.");
+                         }
+                    },3000);
+                });
+            }
+            //asyn function to handle booking
+            async function startBooking() 
+            {
+                console.log("Starting car booking process...");
+                try
+                {
+                 let result=await bookCar();
+                 console.log(result);
+                 console.log("Enjoy your ride!");           
+                }
+                catch(error){
+                  console.log(error);
+                  console.log("Sorry for the inconvenience");
+                }
+            }
+            //Call the Function
+            startBooking();
+        </script>
+    </head>
+    <body>
+        <h1>Booking using Promise API</h1>
+    </body>
+</html>

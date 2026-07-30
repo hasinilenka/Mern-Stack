@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Login</title>
+  <style>
+    :root{--accent:#4f46e5;--bg:#f3f4f6}
+    html,body{height:100%}
+    body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(180deg,#eef2ff 0%,#ffffff 100%);display:flex;align-items:center;justify-content:center;padding:24px}
+    .card{width:100%;max-width:420px;background:white;border-radius:12px;box-shadow:0 10px 30px rgba(15,23,42,0.08);padding:28px}
+    h1{margin:0 0 6px;font-size:1.25rem}
+    p.lead{margin:0 0 18px;color:#6b7280;font-size:0.95rem}
+    .field{margin-bottom:14px}
+    label{display:block;font-size:0.85rem;color:#374151;margin-bottom:6px}
+    input[type="text"],input[type="password"]{width:100%;padding:10px 12px;border:1px solid #e5e7eb;border-radius:8px;font-size:0.95rem;box-sizing:border-box}
+    .row{display:flex;align-items:center;gap:8px}
+    .actions{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+    button{background:var(--accent);color:white;border:0;padding:10px 14px;border-radius:8px;font-weight:600;cursor:pointer}
+    .muted{color:#6b7280;font-size:0.9rem}
+    .error{color:#b91c1c;font-size:0.85rem;margin-top:6px;display:none}
+    .note{margin-top:12px;font-size:0.9rem;color:#6b7280}
+    .link{color:var(--accent);text-decoration:none}
+    .password-row{position:relative}
+    .toggle{position:absolute;right:10px;top:34px;background:none;border:0;color:#6b7280;cursor:pointer;padding:4px}
+    @media (max-width:420px){.card{padding:20px}}
+  </style>
+</head>
+<body>
+  <main class="card" role="main" aria-labelledby="login-heading">
+    <h1 id="login-heading">Welcome back</h1>
+    <p class="lead">Sign in to your account to continue.</p>
+
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="username">Username or email</label>
+        <input id="username" name="username" type="text" autocomplete="username" required>
+        <div id="userError" class="error">Please enter your username or email.</div>
+      </div>
+
+      <div class="field password-row">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button type="button" class="toggle" id="togglePwd" aria-label="Show password">Show</button>
+        <div id="passError" class="error">Please enter your password.</div>
+      </div>
+
+      <div class="row" style="margin-bottom:10px">
+        <label style="display:flex;align-items:center;gap:8px;font-size:0.9rem"><input type="checkbox" id="remember"> Remember me</label>
+      </div>
+
+      <div class="actions">
+        <a class="muted" href="registrationpage.html">Create account</a>
+        <button type="submit">Sign in</button>
+      </div>
+
+      <div id="formMessage" class="note" aria-live="polite"></div>
+    </form>
+
+    <p class="note">By signing in you agree to the terms of service.</p>
+  </main>
+
+  <script>
+    const form = document.getElementById('loginForm');
+    const username = document.getElementById('username');
+    const password = document.getElementById('password');
+    const userError = document.getElementById('userError');
+    const passError = document.getElementById('passError');
+    const message = document.getElementById('formMessage');
+    const toggle = document.getElementById('togglePwd');
+
+    toggle.addEventListener('click', ()=>{
+      if(password.type === 'password'){ password.type = 'text'; toggle.textContent = 'Hide'; }
+      else { password.type = 'password'; toggle.textContent = 'Show'; }
+    });
+
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      let ok = true;
+      userError.style.display = 'none';
+      passError.style.display = 'none';
+      message.textContent = '';
+
+      if(!username.value.trim()){ userError.style.display = 'block'; ok = false; }
+      if(!password.value){ passError.style.display = 'block'; ok = false; }
+
+      if(!ok) return;
+
+      // Simulated successful login
+      message.style.color = 'green';
+      message.textContent = 'Login successful — redirecting...';
+      try{ localStorage.setItem('loggedInUser', username.value.trim()); }catch(e){}
+      setTimeout(()=>{ window.location.href = 'LoginSuccess.html'; }, 900);
+    });
+  </script>
+</body>
+</html>

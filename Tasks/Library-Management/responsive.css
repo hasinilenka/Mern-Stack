@@ -1,0 +1,272 @@
+/* =========================
+   LARGE DEVICES
+========================= */
+
+@media screen and (max-width:1200px){
+
+    .navbar{
+        padding:15px ;
+    }
+     .navbar ul{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .navbar ul li{
+        margin:10px 15px;
+    }
+
+    .hero h1{
+        font-size:45px;
+    }
+
+    .book-container{
+        gap:20px;
+    }
+
+    .details-container{
+        padding:40px;
+    }
+
+    .cards{
+        flex-wrap:wrap;
+    }
+}
+
+/* =========================
+   TABLETS
+========================= */
+
+@media screen and (max-width:992px){
+
+    .navbar{
+        flex-direction:column;
+        padding:20px;
+    }
+
+    .navbar .logo{
+        margin-bottom:15px;
+    }
+
+    .navbar ul{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .hero{
+        padding:30px;
+        text-align:center;
+    }
+
+    .hero h1{
+        font-size:38px;
+    }
+
+    .hero p{
+        font-size:18px;
+    }
+
+    .hero input{
+        width:80%;
+    }
+
+    .book-container{
+        justify-content:center;
+    }
+
+    .book-card{
+        width:300px;
+    }
+
+    .details-container{
+        flex-direction:column;
+        text-align:center;
+        gap:30px;
+    }
+
+    .details-container img{
+        width:260px;
+    }
+
+    .cards{
+        flex-direction:column;
+    }
+
+    .dashboard{
+        flex-direction:column;
+    }
+
+    .sidebar{
+        width:100%;
+        text-align:center;
+    }
+}
+
+/* =========================
+   MOBILE DEVICES
+========================= */
+
+@media screen and (max-width:768px){
+
+    .navbar ul{
+        flex-direction:column;
+        width:100%;
+    }
+
+    .navbar ul li{
+        margin:10px 0;
+    }
+
+    .hero{
+        min-height:70vh;
+    }
+
+    .hero h1{
+        font-size:32px;
+    }
+
+    .hero p{
+        font-size:16px;
+    }
+
+    .hero input{
+        width:100%;
+        margin-top:15px;
+    }
+
+    button{
+        width:100%;
+    }
+
+    .featured-books{
+        padding:30px 15px;
+    }
+
+    .book-container{
+        flex-direction:column;
+        align-items:center;
+    }
+
+    .book-card{
+        width:100%;
+        max-width:320px;
+    }
+
+    .book-card img{
+        height:220px;
+    }
+
+    .form-container{
+        padding:20px;
+    }
+
+    form{
+        width:100%;
+        max-width:350px;
+        padding:25px;
+    }
+
+    .details-container{
+        padding:20px;
+    }
+
+    .details-container img{
+        width:220px;
+    }
+
+    .main-content{
+        padding:20px;
+    }
+
+    .card{
+        margin-bottom:20px;
+    }
+}
+
+/* =========================
+   SMALL MOBILE DEVICES
+========================= */
+
+@media screen and (max-width:480px){
+
+    .navbar{
+        padding:15px;
+    }
+
+    .navbar .logo{
+        font-size:22px;
+    }
+
+    .hero h1{
+        font-size:26px;
+    }
+
+    .hero p{
+        font-size:14px;
+    }
+
+    .hero input{
+        padding:10px;
+        font-size:14px;
+    }
+
+    button{
+        padding:10px;
+        font-size:14px;
+    }
+
+    .book-card{
+        padding:15px;
+    }
+
+    .book-card img{
+        height:200px;
+    }
+
+    form h2{
+        font-size:24px;
+    }
+
+    form input,
+    form select,
+    form textarea{
+        padding:10px;
+        font-size:14px;
+    }
+
+    .details-container img{
+        width:180px;
+    }
+
+    footer{
+        font-size:13px;
+        padding:10px;
+    }
+}
+
+/* =========================
+   EXTRA SMALL DEVICES
+========================= */
+
+@media screen and (max-width:320px){
+
+    .hero h1{
+        font-size:22px;
+    }
+
+    .hero p{
+        font-size:13px;
+    }
+
+    .book-card{
+        max-width:280px;
+    }
+
+    .details-container img{
+        width:150px;
+    }
+
+    form{
+        padding:20px;
+    }
+}

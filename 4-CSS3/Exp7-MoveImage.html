@@ -1,0 +1,36 @@
+<html>
+    <head>
+        <title>CSS3</title>
+        <style>
+            .mybox{
+                margin:50px;
+                width:280px;
+                height: 280px;
+                background:url("img.jpg")no-repeat;
+                position:relative;
+                animation:repeatit 6s linear 1ms infinite alternate;
+            }
+            @keyframes repeatit{
+                  from {left:0;}
+                  to{left:70%}
+            }
+            .mybox1{
+                margin:60px;
+                width:280px;
+                height: 280px;
+                background:url("flower.webp")no-repeat;
+                position:relative;
+                animation:repeatit 2s linear 1ms infinite alternate;
+            }
+            @keyframes repeatit{
+                  from {left:0;}
+                  to{left:70%}
+            }
+        </style>
+    </head>
+    <body>
+        <div class="mybox"></div>
+        <div class="mybox1"></div>
+    </body>
+
+</html>

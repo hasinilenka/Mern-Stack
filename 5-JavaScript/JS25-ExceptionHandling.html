@@ -1,0 +1,26 @@
+<html>
+    <head>
+        <title>Javascript Functions</title>
+        <script>
+           function divide(a,b){
+           try{
+             console.log("One");
+             if(b==0){
+                throw new Error("Divide by zero is not allowed")
+             }
+             let result=a/b;
+             console.log(result);
+             console.log("End");
+           }
+           catch(error)
+           {
+            console.error("Program is error :"+error)
+           }
+        }
+        divide(10,0);
+    </script>
+    </head>
+    <body>
+        <br>Welcome HTML body..</br>
+    </body>
+</html>

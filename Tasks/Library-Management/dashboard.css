@@ -1,0 +1,235 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f7fc;
+}
+
+/* =========================
+   DASHBOARD LAYOUT
+========================= */
+
+.dashboard{
+    display:flex;
+    min-height:100vh;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar{
+    width:260px;
+    background:#1e293b;
+    color:white;
+    padding:25px;
+}
+
+.sidebar .logo{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.sidebar .logo img{
+    width:80px;
+    height:80px;
+    border-radius:50%;
+}
+
+.sidebar h2{
+    margin-top:10px;
+    font-size:24px;
+}
+
+.sidebar ul{
+    list-style:none;
+}
+
+.sidebar ul li{
+    padding:15px;
+    margin-bottom:10px;
+    border-radius:8px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.sidebar ul li:hover{
+    background:#334155;
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+.main-content{
+    flex:1;
+    padding:30px;
+}
+
+/* =========================
+   TOP BAR
+========================= */
+
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.topbar h1{
+    font-size:32px;
+    color:#1e293b;
+}
+
+.search-box input{
+    padding:12px;
+    width:250px;
+    border:none;
+    border-radius:8px;
+    outline:none;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* =========================
+   DASHBOARD CARDS
+========================= */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card h2{
+    font-size:35px;
+    color:#2563eb;
+    margin-bottom:10px;
+}
+
+.card p{
+    color:#555;
+    font-size:18px;
+}
+
+/* =========================
+   RECENT BOOKS SECTION
+========================= */
+
+.recent-books{
+    margin-top:40px;
+}
+
+.recent-books h2{
+    margin-bottom:20px;
+    color:#1e293b;
+}
+
+.book-table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.book-table th,
+.book-table td{
+    padding:15px;
+    text-align:left;
+    border-bottom:1px solid #ddd;
+}
+
+.book-table th{
+    background:#2563eb;
+    color:white;
+}
+
+.book-table tr:hover{
+    background:#f1f5f9;
+}
+
+/* =========================
+   PROFILE SECTION
+========================= */
+
+.profile-box{
+    margin-top:40px;
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.profile-box h2{
+    margin-bottom:15px;
+    color:#1e293b;
+}
+
+.profile-box p{
+    margin-bottom:10px;
+    color:#555;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.btn{
+    padding:10px 20px;
+    border:none;
+    background:#2563eb;
+    color:white;
+    border-radius:8px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#1d4ed8;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media(max-width:768px){
+
+    .dashboard{
+        flex-direction:column;
+    }
+
+    .sidebar{
+        width:100%;
+        text-align:center;
+    }
+
+    .topbar{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    .search-box input{
+        width:100%;
+    }
+
+    .cards{
+        grid-template-columns:1fr;
+    }
+}
